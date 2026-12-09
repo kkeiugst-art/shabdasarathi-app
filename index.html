@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शब्द सारथी 💫 | Premium Portal</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d9488">
+    <link rel="apple-touch-icon" href="logo-192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0d9488;
+            --secondary: #0f766e;
+            --accent: #ea580c;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+        }
+
+        body { 
+            font-family: 'Poppins', 'Mukta', sans-serif; 
+            background: linear-gradient(135deg, #042f2e, #0d9488, #14b8a6);
+            background-size: 200% 200%;
+            animation: gradientBG 10s ease infinite;
+            display: flex; justify-content: center; align-items: center; 
+            min-height: 100vh; margin: 0; padding: 15px; 
+            box-sizing: border-box;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .login-box { 
+            background: rgba(255, 255, 255, 0.96); 
+            padding: 30px 20px; 
+            border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3); 
+            text-align: center; 
+            width: 100%; 
+            max-width: 410px; 
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-sizing: border-box;
+        }
+
+        .brand-name {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 5px;
+            margin-top: 0;
+            letter-spacing: 1px;
+        }
+
+        .subtitle { 
+            color: var(--text-light); 
+            font-size: 0.9rem; 
+            font-weight: 600;
+            margin-bottom: 18px; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .warning-box { background-color: #fff1f2; border-left: 5px solid #e11d48; padding: 12px; margin-bottom: 18px; text-align: left; font-size: 0.85rem; color: #881337; border-radius: 8px; line-height: 1.5; }
+        .warning-box strong { color: #be123c; font-size: 0.9rem; }
+
+        .input-group { text-align: left; margin-bottom: 14px; }
+        .input-label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-dark); margin-bottom: 5px; padding-left: 4px; }
+        
+        input { width: 100%; padding: 14px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 1.08rem; box-sizing: border-box; text-align: center; letter-spacing: 2px; outline: none; background: #f8fafc; font-family: inherit; font-weight: 700; }
+        input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.15); background: white; }
+
+        button { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border: none; padding: 15px; border-radius: 12px; font-size: 1.08rem; font-weight: 700; cursor: pointer; width: 100%; transition: all 0.3s; box-sizing: border-box; font-family: inherit; }
+        button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(13, 148, 136, 0.4); }
+        button:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .error { color: #dc2626; font-size: 0.9rem; display: none; margin-top: 15px; font-weight: 700; background: #fee2e2; padding: 10px; border-radius: 8px; line-height: 1.45; }
+
+        .validity-pill {
+            display: inline-block; background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4;
+            padding: 5px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px;
+        }
+
+        .sync-btn {
+            background: #eff6ff; color: #1d4ed8; border: 2px solid #bfdbfe;
+            box-shadow: none; margin-top: 4px; font-size: 0.94rem; padding: 11px;
+        }
+        .sync-btn:hover { background: #dbeafe; transform: none; box-shadow: none; }
+
+        #dashboard, #marathi-folder, #english-folder, #ssc-tcs-folder, #instructions-section { display: none; }
+        
+        .folder-btn {
+            display: flex; align-items: center; justify-content: center;
+            background: #f1f5f9; padding: 15px; margin-bottom: 15px;
+            border-radius: 15px; border: 2px dashed #94a3b8;
+            font-size: 1.08rem; font-weight: bold; color: var(--text-dark);
+            cursor: pointer; transition: 0.3s;
+        }
+        .folder-btn:hover { background: #e2e8f0; border-color: var(--primary); color: var(--primary); transform: scale(1.02); }
+        .folder-icon { font-size: 1.8rem; margin-right: 15px; }
+
+        .quiz-link { display: flex; align-items: center; background: white; padding: 12px; margin-bottom: 10px; border-radius: 10px; text-decoration: none; color: var(--text-dark); font-size: 0.95rem; font-weight: 600; border: 2px solid #e2e8f0; transition: 0.3s; text-align: left; }
+        .quiz-link:hover { border-color: var(--primary); color: var(--primary); background: #f0fdfa; transform: translateX(5px); }
+        
+        .back-btn { background: #64748b; margin-bottom: 15px; padding: 10px; font-size: 0.9rem; width: auto; display: inline-block; }
+        .back-btn:hover { background: #475569; }
+        
+        .instruction-back-btn { background: #e2e8f0; color: #475569; border: 2px solid #cbd5e1; box-shadow: none; margin-bottom: 15px; padding: 11px; font-size: 0.95rem; }
+        .instruction-back-btn:hover { background: #cbd5e1; transform: translateY(0); box-shadow: none; color: #1e293b; }
+        
+        .logout-btn { background: #e11d48; margin-top: 12px; font-size: 1rem; padding: 11px; box-shadow: none; }
+        .logout-btn:hover { background: #be123c; transform: none; }
+    </style>
+</head>
+<body>
+
+    <div class="login-box" id="login-section">
+        <h1 class="brand-name">शब्द सारथी 💫</h1>
+        <div class="subtitle">Vocab Batch Portal</div>
+        <div class="warning-box">
+            <strong>⚠️ सुरक्षा सूचना</strong><br>
+            तुमचा नोंदणीकृत <strong>मोबाईल नंबर</strong> आणि दिलेला <strong>४-अंकी PIN</strong> टाका. लॉगिन शेअर केल्यास जुन्या डिव्हाइसवरून आपोआप लॉगआउट होईल व अकाउंट <strong>ब्लॉक</strong> होऊ शकते.
+        </div>
+
+        <div class="input-group">
+            <label class="input-label" for="mobile-input">📱 नोंदणीकृत मोबाईल नंबर</label>
+            <input type="tel" id="mobile-input" inputmode="numeric" maxlength="10" placeholder="उदा. 9876543210" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <label class="input-label" for="pin-input">🔐 ४-अंकी सुरक्षा PIN</label>
+            <input type="password" id="pin-input" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+        </div>
+
+        <button onclick="checkLogin()" id="login-btn" style="margin-top: 6px;">लॉगिन करा (Login)</button>
+        <div class="error" id="error-msg">❌ चुकीचा नंबर किंवा PIN! Access Denied.</div>
+        <button id="install-btn" style="display: none; background: #ea580c; margin-top: 15px; font-size: 1rem; padding: 12px; border-radius: 10px; box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);">
+            📲 शब्द सारथी 💫 App इन्स्टॉल करा
+        </button>
+    </div>
+
+    <div class="login-box" id="instructions-section">
+        <h2 style="color: var(--primary); margin-top:0; font-size: 1.6rem; text-align: center; font-weight: 800;">📢 महत्त्वाची सूचना</h2>
+        <hr style="border: none; border-top: 2px dashed #cbd5e1; margin: 15px 0 20px 0;">
+        <div style="font-size: 0.95rem; color: #1e293b; line-height: 1.6; margin-bottom: 25px; text-align: left;">
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="margin-bottom: 12px;">📚 <b>PYQ आधारित:</b> पूर्णपणे मागील वर्षांच्या प्रश्नांवर आधारित.</li>
+                <li style="margin-bottom: 12px;">🎯 <b>स्मार्ट सराव:</b> Fixed आणि Dynamic दोन्ही स्वरूपात प्रॅक्टिस.</li>
+                <li style="margin-bottom: 12px;">☁️ <b>क्लाउड Star सेव्ह:</b> तुमचे Star केलेले शब्द सुरक्षितपणे क्लाउडवर सेव्ह राहतील.</li>
+                <li style="margin-bottom: 12px;">✅ <b>अचूकता:</b> आयोगाच्या अंतिम उत्तरतालिकेनुसार उत्तरे.</li>
+            </ul>
+            <div style="background: #fef2f2; border-left: 6px solid #e11d48; padding: 15px; border-radius: 8px; color: #9f1239; font-weight: 700;">
+                हे पोर्टल 'केवळ सराव टूल' आहे. त्रुटी आढळल्यास आम्हाला नक्की कळवा.
+            </div>
+        </div>
+        <button onclick="continueToDashboard()">सराव सुरू करा ➡️</button>
+    </div>
+
+    <div class="login-box" id="dashboard">
+        <h1 class="brand-name" style="font-size: 1.8rem;">शब्द सारथी 💫</h1>
+        <div class="validity-pill" id="validity-badge" style="display:none;"></div>
+        <p style="color: var(--text-dark); font-weight: 600; margin: 4px 0 14px;">एक विषय निवडा:</p>
+        <button class="instruction-back-btn" onclick="backToInstructions()">📝 सूचना पुन्हा वाचा</button>
+        <button id="dashboard-install-btn" onclick="installApp()" style="display: none; background: #ea580c; margin-bottom: 15px; font-size: 1rem; padding: 12px; border-radius: 10px; box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);">
+        📲 शब्द सारथी 💫 App इन्स्टॉल करा</button>
+        <div class="folder-btn" onclick="openFolder('marathi')"><span class="folder-icon">📙</span> Marathi Vocab</div>
+        <div class="folder-btn" onclick="openFolder('english')"><span class="folder-icon">📘</span> MPSC PYQ English Vocab</div>
+        <div class="folder-btn" onclick="openFolder('ssc-tcs')"><span class="folder-icon">🌐</span> SSC/TCS/Other English Vocab</div>
+
+        <button class="sync-btn" id="sync-stars-btn" onclick="manualSyncStars()">☁️ माझे Stars क्लाउडवर सेव्ह करा</button>
+        <button class="logout-btn" onclick="logoutUser()">🚪 बाहेर पडा (Logout)</button>
+    </div>
+
+    <div class="login-box" id="marathi-folder">
+        <button class="back-btn" onclick="goBack()">⬅️ मागे जा</button>
+        <h2 style="color: var(--primary); margin-top:0;">📙 Marathi Vocab</h2>
+        <a href="Marathi_PYQ/samanarthi_master.html" class="quiz-link">🎯 1. मराठी समानार्थी शब्द</a>
+        <a href="Marathi_PYQ/viruddharthi_master.html" class="quiz-link">⚔️ 2. मराठी विरुद्धार्थी शब्द</a>
+        <a href="Marathi_PYQ/vakprachar_master.html" class="quiz-link">💬 3. मराठी वाक्प्रचार</a>
+        <a href="Marathi_PYQ/mhani_master_final.html" class="quiz-link">📜 4. मराठी म्हणी</a>
+        <a href="Marathi_PYQ/shabdsamuh_master.html" class="quiz-link">📙 5. शब्दसमूहासाठी एक शब्द</a>
+        <a href="Marathi_PYQ/alankarik_master.html" class="quiz-link">📖 6. अलंकारिक शब्द</a>
+    </div>
+
+    <div class="login-box" id="english-folder">
+        <button class="back-btn" onclick="goBack()">⬅️ मागे जा</button>
+        <h2 style="color: var(--primary); margin-top:0;">📘 MPSC PYQ English Vocab</h2>
+        <a href="English_Vocab/mpsc_homophones_master-v2.html" class="quiz-link">🎯 1. Homophones &amp; Confusables</a>
+        <a href="English_Vocab/mpsc_kalam_idioms.html" class="quiz-link">🔀 2. Idioms &amp; Phrases</a>
+        <a href="English_Vocab/mpsc_kalam_onewords.html" class="quiz-link">✍️ 3. One-Word Substitution</a>
+        <a href="English_Vocab/mpsc_spelling_master.html" class="quiz-link">💡 4. Spelling Mastery</a>
+        <a href="English_Vocab/mpsc_homographs_master-v2.html" class="quiz-link">📓 5. Homographs Mastery</a>
+        <a href="English_Vocab/mpsc_synonyms_2016_2025_master-v3.html" class="quiz-link">📖 6. Synonyms (MPSC 2016–2025)</a>
+        <a href="English_Vocab/mpsc_synonyms_1984_2015_master-v3.html" class="quiz-link">💻 7. Synonyms (MPSC 1984–2015)</a>
+        <a href="English_Vocab/mpsc_shabd_sarathi_antonyms.html" class="quiz-link">📘 8. Antonyms Mastery</a>
+        <a href="English_Vocab/mpsc_phrasal_verbs_master.html" class="quiz-link">🧠 9. Phrasal Verbs</a>
+    </div>
+
+    <div class="login-box" id="ssc-tcs-folder">
+        <button class="back-btn" onclick="goBack()">⬅️ मागे जा</button>
+        <h2 style="color: var(--primary); margin-top:0;">🌐 SSC/TCS/Other English Vocab</h2>
+        <a href="SSC_TCS_Vocab/ssc_oneword_master.html" class="quiz-link">🎯 1. One-Word Substitution (Part 1)</a>
+        <a href="SSC_TCS_Vocab/ssc_oneword_part2_master.html" class="quiz-link">📘 2. One-Word Substitution (Part 2)</a>
+        <a href="SSC_TCS_Vocab/ssc_idioms_master.html" class="quiz-link">✍️ 3. Idioms &amp; Proverbs</a>
+        <a href="SSC_TCS_Vocab/ssc_homophones_master.html" class="quiz-link">📖 4. Homophones &amp; Confusables</a>
+        <a href="SSC_TCS_Vocab/ssc_homographs_master.html" class="quiz-link">🔀 5. Homographs Mastery</a>
+    </div>
+
+    <script>
+        function getCookie(name) {
+            const parts = document.cookie.split(";");
+            for (let i = 0; i < parts.length; i++) {
+                const p = parts[i].trim();
+                if (p.startsWith(name + "=")) return p.slice(name.length + 1);
+            }
+            return "";
+        }
+
+        function collectAllStars() {
+            const out = {};
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (!k || !/star/i.test(k)) continue;
+                    const raw = localStorage.getItem(k);
+                    if (!raw) continue;
+                    try {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed) && parsed.length > 0) out[k] = parsed;
+                    } catch (_e) {}
+                }
+            } catch (_e) {}
+            return out;
+        }
+
+        function restoreCloudStars(starsDataStr) {
+            if (!starsDataStr) return;
+            try {
+                const cloudObj = JSON.parse(starsDataStr);
+                if (!cloudObj || typeof cloudObj !== "object") return;
+                Object.keys(cloudObj).forEach((k) => {
+                    if (!/star/i.test(k) || !Array.isArray(cloudObj[k])) return;
+                    let localArr = [];
+                    try {
+                        const cur = JSON.parse(localStorage.getItem(k) || "[]");
+                        if (Array.isArray(cur)) localArr = cur;
+                    } catch (_e) {}
+                    const merged = Array.from(new Set([...localArr, ...cloudObj[k]]));
+                    localStorage.setItem(k, JSON.stringify(merged));
+                });
+                const snap = JSON.stringify({ stars: collectAllStars() });
+                sessionStorage.setItem("ss_last_synced_stars", snap);
+            } catch (_e) {}
+        }
+
+        async function manualSyncStars() {
+            const btn = document.getElementById("sync-stars-btn");
+            if (!btn) return;
+            const starsObj = collectAllStars();
+            const totalCount = Object.values(starsObj).reduce((acc, arr) => acc + arr.length, 0);
+
+            btn.disabled = true;
+            btn.textContent = "☁️ सेव्ह होत आहे... ⏳";
+
+            try {
+                const payloadStr = JSON.stringify({ stars: starsObj });
+                const res = await fetch("/api/sync-stars", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: { "Content-Type": "application/json" },
+                    body: payloadStr
+                });
+                const data = await res.json();
+                if (data.status === "saved") {
+                    sessionStorage.setItem("ss_last_synced_stars", payloadStr);
+                    btn.textContent = `✅ सेव्ह झाले! (${totalCount} Stars सुरक्षित)`;
+                    setTimeout(() => {
+                        btn.textContent = "☁️ माझे Stars क्लाउडवर सेव्ह करा";
+                        btn.disabled = false;
+                    }, 3000);
+                    return;
+                }
+                btn.textContent = "❌ सेव्ह अयशस्वी — पुन्हा प्रयत्न करा";
+            } catch (_e) {
+                btn.textContent = "❌ इंटरनेट तपासा आणि पुन्हा प्रयत्न करा";
+            }
+            setTimeout(() => {
+                btn.textContent = "☁️ माझे Stars क्लाउडवर सेव्ह करा";
+                btn.disabled = false;
+            }, 3000);
+        }
+
+        function updateValidityBadge() {
+            const rawWm = getCookie("ss_wm");
+            const badge = document.getElementById("validity-badge");
+            if (!rawWm || !badge) return;
+            try {
+                const info = JSON.parse(decodeURIComponent(rawWm));
+                if (info.exp) {
+                    badge.textContent = (info.n ? `👋 ${info.n} · ` : "") + `⏳ वैधता: ${info.exp} पर्यंत`;
+                    badge.style.display = "inline-block";
+                }
+            } catch (_e) {}
+        }
+
+        window.onload = async function() {
+            const ua = navigator.userAgent || navigator.vendor || window.opera;
+            const isInApp = (ua.indexOf("WhatsApp") > -1) || (ua.indexOf("Telegram") > -1) || (ua.indexOf("FBAN") > -1) || (ua.indexOf("Instagram") > -1);
+
+            if (isInApp) {
+                alert("🚨 महत्त्वाची सूचना:\n\nतुम्ही सध्या टेलिग्राम किंवा व्हॉट्सॲपच्या ब्राउझरमध्ये आहात. ॲप इन्स्टॉल करण्यासाठी कृपया उजवीकडील ३ डॉट्सवर (⋮) क्लिक करा आणि 'Open in Chrome' (किंवा Safari) निवडा.");
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const reason = urlParams.get("reason");
+            if (reason === "expired") {
+                showError("⏳ तुमची बॅचची मुदत संपली आहे! रिन्यूअलसाठी कृपया संपर्क साधा.");
+            } else if (reason === "kicked") {
+                showError("🚨 दुसऱ्या डिव्हाइसवर लॉगिन झाल्यामुळे तुमचे सत्र बंद केले गेले आहे.");
+            } else if (reason === "login_required") {
+                showError("🔒 क्विझ उघडण्यासाठी कृपया आधी लॉगिन करा.");
+            }
+
+            if (getCookie("ss_wm")) {
+                document.getElementById("login-section").style.display = "none";
+                updateValidityBadge();
+
+                const folderToOpen = urlParams.get("folder");
+                if (folderToOpen === "marathi") {
+                    document.getElementById("marathi-folder").style.display = "block";
+                } else if (folderToOpen === "english") {
+                    document.getElementById("english-folder").style.display = "block";
+                } else if (folderToOpen === "ssc-tcs") {
+                    document.getElementById("ssc-tcs-folder").style.display = "block";
+                } else {
+                    document.getElementById("dashboard").style.display = "block";
+                }
+
+                try {
+                    const res = await fetch("/api/check-session", {
+                        method: "GET",
+                        credentials: "same-origin",
+                        cache: "no-store"
+                    });
+                    const result = await res.json();
+                    if (result.status !== "active") {
+                        alert(result.message || "तुमचे सत्र समाप्त झाले आहे. कृपया पुन्हा लॉगिन करा.");
+                        await logoutUser(true);
+                    }
+                } catch (_e) {}
+            }
+        };
+
+        async function checkLogin() {
+            const mobile = document.getElementById("mobile-input").value.replace(/\D/g, "");
+            const pin = document.getElementById("pin-input").value.trim();
+            const errorMsg = document.getElementById("error-msg");
+            const btn = document.getElementById("login-btn");
+
+            if (mobile.length !== 10) {
+                showError("❌ कृपया १० अंकी वैध मोबाईल नंबर टाका!");
+                return;
+            }
+            if (!/^\d{4}$/.test(pin)) {
+                showError("❌ कृपया ४-अंकी PIN टाका!");
+                return;
+            }
+
+            btn.innerHTML = "तपासत आहे... ⏳";
+            btn.disabled = true;
+            errorMsg.style.display = "none";
+
+            try {
+                const response = await fetch("/api/login", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ mobile, pin })
+                });
+
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    restoreCloudStars(result.starsData);
+                    updateValidityBadge();
+                    document.getElementById("login-section").style.display = "none";
+                    document.getElementById("instructions-section").style.display = "block";
+                } else {
+                    showError(result.message || "❌ चुकीचा नंबर किंवा PIN!");
+                }
+            } catch (_error) {
+                showError("❌ सर्व्हरशी संपर्क होऊ शकला नाही. इंटरनेट तपासा.");
+            }
+
+            btn.innerHTML = "लॉगिन करा (Login)";
+            btn.disabled = false;
+        }
+
+        function showError(msg) {
+            const errorMsg = document.getElementById("error-msg");
+            errorMsg.innerHTML = msg;
+            errorMsg.style.display = "block";
+        }
+
+        async function logoutUser(skipSync) {
+            if (!skipSync) {
+                try {
+                    const starsObj = collectAllStars();
+                    const payloadStr = JSON.stringify({ stars: starsObj });
+                    const lastSynced = sessionStorage.getItem("ss_last_synced_stars") || "";
+                    if (payloadStr !== lastSynced && Object.keys(starsObj).length > 0) {
+                        await fetch("/api/sync-stars", {
+                            method: "POST",
+                            credentials: "same-origin",
+                            headers: { "Content-Type": "application/json" },
+                            body: payloadStr
+                        });
+                    }
+                } catch (_e) {}
+            }
+            try {
+                await fetch("/api/logout", { method: "POST", credentials: "same-origin" });
+            } catch (_e) {}
+            window.location.replace("index.html");
+        }
+
+        function continueToDashboard() {
+            document.getElementById("instructions-section").style.display = "none";
+            document.getElementById("dashboard").style.display = "block";
+        }
+
+        function backToInstructions() {
+            document.getElementById("dashboard").style.display = "none";
+            document.getElementById("instructions-section").style.display = "block";
+        }
+
+        function openFolder(folderName) {
+            document.getElementById("dashboard").style.display = "none";
+            document.getElementById(folderName + "-folder").style.display = "block";
+        }
+
+        function goBack() {
+            document.getElementById("marathi-folder").style.display = "none";
+            document.getElementById("english-folder").style.display = "none";
+            document.getElementById("ssc-tcs-folder").style.display = "none";
+            document.getElementById("dashboard").style.display = "block";
+        }
+
+        document.getElementById("pin-input").addEventListener("keypress", (e) => {
+            if (e.key === "Enter") checkLogin();
+        });
+        document.getElementById("mobile-input").addEventListener("keypress", (e) => {
+            if (e.key === "Enter") document.getElementById("pin-input").focus();
+        });
+
+        document.addEventListener("contextmenu", e => e.preventDefault());
+        document.onkeydown = (e) => {
+            if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) || (e.ctrlKey && e.keyCode === 85)) return false;
+        };
+    </script>
+    
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js")
+            .then(() => console.log("PWA Ready"))
+            .catch(() => console.log("PWA Failed"));
+        });
+      }
+    </script>
+
+    <script>
+        let deferredPrompt;
+        const loginInstallBtn = document.getElementById("install-btn");
+        const dashboardInstallBtn = document.getElementById("dashboard-install-btn");
+
+        window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if (loginInstallBtn) loginInstallBtn.style.display = "block";
+            if (dashboardInstallBtn) dashboardInstallBtn.style.display = "block";
+        });
+
+        async function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === "accepted") {
+                    if (loginInstallBtn) loginInstallBtn.style.display = "none";
+                    if (dashboardInstallBtn) dashboardInstallBtn.style.display = "none";
+                }
+                deferredPrompt = null;
+            }
+        }
+
+        if (loginInstallBtn) loginInstallBtn.onclick = installApp;
+
+        window.addEventListener("appinstalled", () => {
+            if (loginInstallBtn) loginInstallBtn.style.display = "none";
+            if (dashboardInstallBtn) dashboardInstallBtn.style.display = "none";
+        });
+    </script>
+</body>
+</html>

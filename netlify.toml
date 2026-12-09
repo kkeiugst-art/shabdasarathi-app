@@ -1,0 +1,50 @@
+# ============================================================================
+# शब्द सारथी 💫 · Netlify Server-Level Anti-Piracy & Routing Configuration
+# ============================================================================
+
+[functions]
+  directory = "netlify/functions"
+
+# Protect all Quiz Folders at the Edge (Server blocks access before sending HTML)
+[[edge_functions]]
+  path = "/Marathi_PYQ/*"
+  function = "auth-guard"
+
+[[edge_functions]]
+  path = "/English_Vocab/*"
+  function = "auth-guard"
+
+[[edge_functions]]
+  path = "/SSC_TCS_Vocab/*"
+  function = "auth-guard"
+
+# Clean API routes
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# Security headers for all pages
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Robots-Tag = "noindex, nofollow"
+
+# Never allow browser/CDN caching on protected quiz HTML files
+[[headers]]
+  for = "/Marathi_PYQ/*"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate, private"
+
+[[headers]]
+  for = "/English_Vocab/*"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate, private"
+
+[[headers]]
+  for = "/SSC_TCS_Vocab/*"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate, private"
